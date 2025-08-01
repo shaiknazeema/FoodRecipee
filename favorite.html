@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Favorite Recipes</title>
+  <link rel="stylesheet" href="index.css">
+</head>
+<body>
+  <div class="container">
+    <h1>My Favorite Recipes</h1>
+    <a href="index.html" class="fav-link">← Back to Search</a>
+    <div id="favoritesGrid" class="recipes-grid"></div>
+  </div>
+
+  <script>
+    function loadFavorites() {
+      const favorites = JSON.parse(localStorage.getItem("favorites")) || [];
+      const grid = document.getElementById("favoritesGrid");
+      grid.innerHTML = "";
+
+      if (favorites.length === 0) {
+        grid.innerHTML = "<p>No favorite recipes yet.</p>";
+        return;
+      }
+
+      favorites.forEach(meal => {
+        const card = document.createElement("div");
+        card.className = "card";
+        card.innerHTML = `
+          <img src="${meal.strMealThumb}" alt="${meal.strMeal}">
+          <div class="card-content">
+            <h3>${meal.strMeal}</h3>
+            <p><strong>Category:</strong> ${meal.strCategory}</p>
+            <button onclick="removeFavorite('${meal.idMeal}')">Remove ❌</button>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function removeFavorite(idMeal) {
+      let favorites = JSON.parse(localStorage.getItem("favorites")) || [];
+      favorites = favorites.filter(meal => meal.idMeal !== idMeal);
+      localStorage.setItem("favorites", JSON.stringify(favorites));
+      loadFavorites();
+    }
+
+    loadFavorites();
+  </script>
+</body>
+</html>
